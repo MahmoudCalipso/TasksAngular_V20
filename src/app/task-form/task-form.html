@@ -1,0 +1,30 @@
+<div class="container mt-4">
+  <h2>{{ id ? 'Edit Task' : 'Create Task' }}</h2>
+  <form [formGroup]="form" (ngSubmit)="submit()">
+    <div class="mb-3">
+      <label>Title</label>
+      <input class="form-control" formControlName="Title"/>
+    </div>
+    <div class="mb-3">
+      <label>Description</label>
+      <textarea class="form-control" formControlName="Description"></textarea>
+    </div>
+    <div class="mb-3">
+      <label>Due Date</label>
+      <input class="form-control" type="datetime-local" formControlName="DueDate"/>
+    </div>
+    <div class="mb-3">
+      <label>Priority</label>
+      <select class="form-control" formControlName="Priority">
+        <option *ngFor="let p of priorities">{{p}}</option>
+      </select>
+    </div>
+    <div class="mb-3">
+      <label>Status</label>
+      <select class="form-control" formControlName="Status">
+        <option *ngFor="let s of statuses">{{s}}</option>
+      </select>
+    </div>
+    <button class="btn btn-primary" [disabled]="form.invalid">{{ id ? 'Update' : 'Create' }}</button>
+  </form>
+</div>

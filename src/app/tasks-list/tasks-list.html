@@ -1,0 +1,28 @@
+<div class="container mt-4">
+  <div class="d-flex justify-content-between align-items-center">
+    <h2>Tasks</h2>
+    <button class="btn btn-primary" (click)="createTask()">Create Task</button>
+  </div>
+
+  <div class="mb-3 mt-3">
+    <input class="form-control" placeholder="Filter by title" [(ngModel)]="titleFilter" (ngModelChange)="onFilterChange()">
+  </div>
+
+  <table class="table table-striped">
+    <thead>
+    <tr><th>Title</th><th>Due</th><th>Priority</th><th>Status</th><th>Actions</th></tr>
+    </thead>
+    <tbody>
+    <tr *ngFor="let t of tasksList?.Tasks">
+      <td>{{t.Title}}</td>
+      <td>{{t.DueDate | date:'short'}}</td>
+      <td>{{t.Priority}}</td>
+      <td>{{t.Status}}</td>
+      <td>
+        <button class="btn btn-sm btn-outline-primary me-2" (click)="editTask(t.Id)">Edit</button>
+        <button class="btn btn-sm btn-outline-danger" (click)="deleteTask(t.Id)">Delete</button>
+      </td>
+    </tr>
+    </tbody>
+  </table>
+</div>
